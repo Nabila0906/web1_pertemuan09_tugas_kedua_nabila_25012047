@@ -208,3 +208,26 @@ WHERE nama_produk = 'Sarung Tangan Lab';
 SELECT id_produk, nama_produk, harga, stok
 FROM produk
 WHERE nama_produk = 'Sarung Tangan Lab';
+
+-- Membuat tabel jenis pelanggan
+CREATE TABLE jenis_pelanggan (
+    id_jenis INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    jenis VARCHAR(30) NOT NULL UNIQUE
+);
+
+-- Membuat tabel pelanggan
+CREATE TABLE pelanggan (
+    id_pelanggan INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id_jenis INT UNSIGNED NOT NULL,
+    nama_pelanggan VARCHAR(120) NOT NULL,
+    alamat TEXT NOT NULL,
+    no_handphone VARCHAR(20) NOT NULL,
+    FOREIGN KEY (id_jenis)
+    REFERENCES jenis_pelanggan(id_jenis)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+);
+
+-- Mengisi data jenis pelanggan
+INSERT INTO jenis_pelanggan (jenis)
+VALUES ('Member'), ('Biasa');
